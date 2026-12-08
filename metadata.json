@@ -1,0 +1,6 @@
+{
+  "name": "Camila & Henrique — Convite de Casamento",
+  "description": "Convite digital editorial de casamento com programação, localização, dress code e confirmação de presença.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
