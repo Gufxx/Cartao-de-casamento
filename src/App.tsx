@@ -141,7 +141,7 @@ export default function App() {
                   transition={{ duration: 1.4, delay: 0.15, ease: SMOOTH_EASE }}
                   className="absolute top-0 left-0 z-20 pointer-events-none"
                 >
-                  <WhiteRoseCornerSpray position="top-left" className="w-52 sm:w-68 md:w-76" />
+                  <WhiteRoseCornerSpray position="top-left" className="w-32 sm:w-64 md:w-76" />
                 </motion.div>
 
                 <motion.div
@@ -150,7 +150,7 @@ export default function App() {
                   transition={{ duration: 1.4, delay: 0.25, ease: SMOOTH_EASE }}
                   className="absolute bottom-0 right-0 z-20 pointer-events-none"
                 >
-                  <WhiteRoseCornerSpray position="bottom-right" className="w-52 sm:w-68 md:w-76" />
+                  <WhiteRoseCornerSpray position="bottom-right" className="w-32 sm:w-64 md:w-76" />
                 </motion.div>
 
                 {/* Invitation Copy Layered Above Flowers */}
@@ -160,13 +160,13 @@ export default function App() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                     transition={{ duration: 1.0, delay: 0.2, ease: SMOOTH_EASE }}
-                    className="w-full flex justify-end mb-10 sm:mb-8"
+                    className="w-full flex justify-end pt-3 sm:pt-0 mb-8"
                   >
-                    <div className="max-w-[235px] sm:max-w-[260px] text-right text-xs sm:text-[13px] leading-relaxed text-[#4A5138]">
+                    <div className="max-w-[156px] sm:max-w-[260px] text-right text-[11px] sm:text-[13px] leading-relaxed text-[#4A5138]">
                       <p className="italic">
                         &ldquo;Acima de tudo, porém, revistam-se do amor, que é o elo perfeito de união.&rdquo;
                       </p>
-                      <p className="mt-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#656C50]">
+                      <p className="mt-1.5 text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-[#656C50]">
                         Colossenses 3:14
                       </p>
                     </div>
@@ -243,7 +243,7 @@ export default function App() {
                     transition={{ duration: 1.0, delay: 0.78, ease: SMOOTH_EASE }}
                     className="mt-8 w-full flex justify-start"
                   >
-                    <div className="max-w-[215px] text-center">
+                    <div className="max-w-[165px] sm:max-w-[215px] text-center">
                       <OliveLeafSprig className="mb-1.5" />
                       <p className="text-[10px] uppercase tracking-[0.18em] text-[#656C50] leading-relaxed">
                         A sua presença torna nosso dia ainda mais especial!

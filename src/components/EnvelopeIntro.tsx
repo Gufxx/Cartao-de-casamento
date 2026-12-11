@@ -405,14 +405,14 @@ export const EnvelopeIntro: React.FC<{
                   >
                     <WhiteRoseCornerSpray
                       position="top-left"
-                      className="absolute top-0 left-0 w-32 sm:w-36"
+                      className="absolute top-0 left-0 w-24 sm:w-36"
                     />
                     <WhiteRoseCornerSpray
                       position="bottom-right"
-                      className="absolute bottom-0 right-0 w-32 sm:w-36"
+                      className="absolute bottom-0 right-0 w-24 sm:w-36"
                     />
 
-                    <p className="relative z-10 text-[10px] italic text-[#5E6548] max-w-[165px] ml-auto text-right leading-snug">
+                    <p className="relative z-10 text-[10px] italic text-[#5E6548] max-w-[148px] sm:max-w-[165px] ml-auto text-right leading-snug">
                       &ldquo;Acima de tudo, porém, revistam-se do amor...&rdquo;
                     </p>
 
