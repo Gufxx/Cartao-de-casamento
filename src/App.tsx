@@ -117,13 +117,13 @@ export default function App() {
           >
 
             <motion.div
-              initial={{ opacity: 0.2, y: 20, scale: 0.97 }}
+              initial={{ opacity: 0.4, y: 10 }}
               animate={
                 heroVisible
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0.2, y: 20, scale: 0.97 }
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0.4, y: 10 }
               }
-              transition={{ duration: 1.5, ease: SMOOTH_EASE }}
+              transition={{ duration: 0.85, ease: SMOOTH_EASE }}
               className="relative z-10 max-w-[680px] mx-auto"
             >
               {/* Outer Parchment Stationery Sheet */}
@@ -135,33 +135,18 @@ export default function App() {
                 />
 
                 {/* Top-Left & Bottom-Right Real White Garden Roses + Eucalyptus + Baby's Breath */}
-                <motion.div
-                  initial={{ opacity: 0, x: -12, y: -12 }}
-                  animate={heroVisible ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -12, y: -12 }}
-                  transition={{ duration: 1.4, delay: 0.15, ease: SMOOTH_EASE }}
-                  className="absolute top-0 left-0 z-20 pointer-events-none"
-                >
+                <div className="absolute top-0 left-0 z-20 pointer-events-none">
                   <WhiteRoseCornerSpray position="top-left" className="w-32 sm:w-64 md:w-76" />
-                </motion.div>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: 12, y: 12 }}
-                  animate={heroVisible ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 12, y: 12 }}
-                  transition={{ duration: 1.4, delay: 0.25, ease: SMOOTH_EASE }}
-                  className="absolute bottom-0 right-0 z-20 pointer-events-none"
-                >
+                <div className="absolute bottom-0 right-0 z-20 pointer-events-none">
                   <WhiteRoseCornerSpray position="bottom-right" className="w-32 sm:w-64 md:w-76" />
-                </motion.div>
+                </div>
 
                 {/* Invitation Copy Layered Above Flowers */}
                 <div className="relative z-30 px-6 sm:px-12 pt-8 pb-10 sm:pt-10 sm:pb-12 flex flex-col items-center text-center">
                   {/* Top-Right Bible Verse (Colossenses 3:14) */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                    transition={{ duration: 1.0, delay: 0.2, ease: SMOOTH_EASE }}
-                    className="w-full flex justify-end pt-3 sm:pt-0 mb-8"
-                  >
+                  <div className="w-full flex justify-end pt-3 sm:pt-0 mb-8">
                     <div className="max-w-[156px] sm:max-w-[260px] text-right text-[11px] sm:text-[13px] leading-relaxed text-[#4A5138]">
                       <p className="italic">
                         &ldquo;Acima de tudo, porém, revistam-se do amor, que é o elo perfeito de união.&rdquo;
@@ -170,15 +155,10 @@ export default function App() {
                         Colossenses 3:14
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
 
                   {/* Greeting + CASAMENTO + Heart Divider */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-                    transition={{ duration: 1.0, delay: 0.3, ease: SMOOTH_EASE }}
-                    className="mt-4 sm:mt-6 flex flex-col items-center"
-                  >
+                  <div className="mt-4 sm:mt-6 flex flex-col items-center">
                     <p className="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#4A5138] leading-relaxed max-w-sm">
                       Com muita alegria e gratidão, convidamos você para o nosso
                     </p>
@@ -186,17 +166,13 @@ export default function App() {
                       Casamento
                     </h1>
                     <GoldHeartDivider className="mt-2.5 mb-5" />
-                  </motion.div>
+                  </div>
 
                   {/* Sweeping Script Couple Names: Francieli e Ryan */}
-                  <motion.button
+                  <button
                     type="button"
                     onClick={() => scrollToSection('boas-vindas')}
                     aria-label="Ir para a mensagem do convite"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={heroVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
-                    whileHover={{ scale: 1.015 }}
-                    transition={{ duration: 1.1, delay: 0.4, ease: SMOOTH_EASE }}
                     className="group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B99756] rounded-2xl px-4 py-1"
                   >
                     <span className="block font-script text-[4rem] sm:text-[5.25rem] leading-[1.02] text-[#434B2D] transition-colors group-hover:text-[#353C23]">
@@ -212,44 +188,29 @@ export default function App() {
                     <span className="block font-script text-[4rem] sm:text-[5.25rem] leading-[1.02] text-[#434B2D] transition-colors group-hover:text-[#353C23]">
                       Ryan
                     </span>
-                  </motion.button>
+                  </button>
 
                   {/* Warm Invitation Line */}
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                    transition={{ duration: 0.95, delay: 0.5, ease: SMOOTH_EASE }}
-                    className="mt-6 max-w-sm text-sm sm:text-base leading-relaxed text-[#4A5138]"
-                  >
+                  <p className="mt-6 max-w-sm text-sm sm:text-base leading-relaxed text-[#4A5138]">
                     Será uma honra ter você ao nosso lado neste momento tão especial!
-                  </motion.p>
+                  </p>
 
                   <GoldHeartDivider className="my-7" />
 
                   {/* Signature Quote */}
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                    transition={{ duration: 0.95, delay: 0.68, ease: SMOOTH_EASE }}
-                    className="font-script text-[2.35rem] sm:text-[2.85rem] text-[#434B2D] leading-tight"
-                  >
+                  <p className="font-script text-[2.35rem] sm:text-[2.85rem] text-[#434B2D] leading-tight">
                     Juntos, para sempre!
-                  </motion.p>
+                  </p>
 
                   {/* Bottom-Left Leaf Sprig & Warm Closing Note */}
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={heroVisible ? { opacity: 1 } : { opacity: 0 }}
-                    transition={{ duration: 1.0, delay: 0.78, ease: SMOOTH_EASE }}
-                    className="mt-8 w-full flex justify-start"
-                  >
+                  <div className="mt-8 w-full flex justify-start">
                     <div className="max-w-[165px] sm:max-w-[215px] text-center">
                       <OliveLeafSprig className="mb-1.5" />
                       <p className="text-[10px] uppercase tracking-[0.18em] text-[#656C50] leading-relaxed">
                         A sua presença torna nosso dia ainda mais especial!
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -258,55 +219,37 @@ export default function App() {
           {/* SECTION 2: Welcome & Save the Date Keepsake Card */}
           <section id="boas-vindas" className="py-10 sm:py-16 px-4 sm:px-6">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.95, ease: SMOOTH_EASE }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.65, ease: SMOOTH_EASE }}
               className="max-w-3xl mx-auto linen-paper rounded-b-[140px] sm:rounded-b-[240px] border border-[#C1A266]/80 shadow-[0_20px_55px_rgba(67,75,45,0.12)] pt-10 sm:pt-14 pb-16 sm:pb-24 px-5 sm:px-10"
             >
               <div className="max-w-2xl mx-auto flex flex-col items-center text-center">
                 {/* Top Botanical Garland & Gold-Framed Oval Couple Portrait */}
                 <div className="relative w-full flex flex-col items-center">
-                  <motion.div
-                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.9, ease: SMOOTH_EASE }}
-                    className="w-full -mb-4 sm:-mb-6 relative z-10 pointer-events-none"
-                  >
+                  <div className="w-full -mb-4 sm:-mb-6 relative z-10 pointer-events-none">
                     <BotanicalGarland variant="top" />
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 20, scale: 0.93 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 1.0, delay: 0.12, ease: SMOOTH_EASE }}
-                    className="group relative z-0 w-48 h-64 sm:w-56 sm:h-76 rounded-[50%] p-1.5 border border-[#C1A266] bg-[#FAF7F0] shadow-md overflow-hidden"
-                  >
+                  <div className="group relative z-0 w-48 h-64 sm:w-56 sm:h-76 rounded-[50%] p-1.5 border border-[#C1A266] bg-[#FAF7F0] shadow-md overflow-hidden">
                     {!ovalImgError ? (
                       <img
                         src={OVAL_PORTRAIT_IMAGE}
                         alt="Francieli e Ryan juntos sorrindo"
                         referrerPolicy="no-referrer"
                         onError={() => setOvalImgError(true)}
-                        className="w-full h-full object-cover object-top rounded-[50%] transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover object-top rounded-[50%] transition-transform duration-700 group-hover:scale-[1.02]"
                       />
                     ) : (
                       <div className="w-full h-full rounded-[50%] bg-gradient-to-b from-[#EDE4D2] to-[#DCD0B8] flex items-center justify-center p-4 text-center">
                         <span className="font-script text-3xl text-[#434B2D]">F &amp; R</span>
                       </div>
                     )}
-                  </motion.div>
+                  </div>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.9, ease: SMOOTH_EASE }}
-                  className="flex flex-col items-center"
-                >
+                <div className="flex flex-col items-center">
                   <h2 className="mt-10 font-script text-[2.45rem] sm:text-5xl text-[#434B2D] leading-tight text-balance">
                     Queridos familiares e amigos!
                   </h2>
@@ -315,23 +258,11 @@ export default function App() {
                     da nossa história e queremos muito celebrar este dia abençoado ao seu lado.
                   </p>
 
-                  <motion.div
-                    initial={{ opacity: 0, scaleX: 0.7 }}
-                    whileInView={{ opacity: 1, scaleX: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.8, delay: 0.1, ease: SMOOTH_EASE }}
-                    className="my-8"
-                  >
+                  <div className="my-8">
                     <GoldHeartDivider />
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.85, delay: 0.15, ease: SMOOTH_EASE }}
-                    className="flex flex-col items-center"
-                  >
+                  <div className="flex flex-col items-center">
                     <h3 className="font-script text-[2.35rem] sm:text-5xl text-[#434B2D] leading-tight">
                       Save the Date
                     </h3>
@@ -341,18 +272,12 @@ export default function App() {
                     <p className="mt-2 text-sm sm:text-base font-semibold tracking-[0.26em] uppercase text-[#A8884B] tabular-nums">
                       06 / FEVEREIRO / 2027 · 18:30H
                     </p>
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.9, ease: SMOOTH_EASE }}
-                  className="w-full mt-8 sm:mt-10 pointer-events-none"
-                >
+                <div className="w-full mt-8 sm:mt-10 pointer-events-none">
                   <BotanicalGarland variant="bottom" />
-                </motion.div>
+                </div>
               </div>
             </motion.div>
           </section>
@@ -360,19 +285,13 @@ export default function App() {
           {/* SECTION 3: Venue ("Local da Cerimônia") in Framed Ivory Parchment Card */}
           <section id="local" className="py-10 sm:py-16 px-4 sm:px-8">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.95, ease: SMOOTH_EASE }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.65, ease: SMOOTH_EASE }}
               className="max-w-3xl mx-auto linen-paper text-[#3C422B] rounded-3xl border border-[#C1A266] shadow-[0_24px_60px_rgba(67,75,45,0.16)] py-14 sm:py-20 px-6 sm:px-12 flex flex-col items-center text-center"
             >
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.85, ease: SMOOTH_EASE }}
-                className="flex flex-col items-center"
-              >
+              <div className="flex flex-col items-center">
                 <p className="text-[11px] uppercase tracking-[0.28em] text-[#A8884B]">
                   Onde Celebraremos
                 </p>
@@ -381,94 +300,50 @@ export default function App() {
                 </h2>
 
                 <GoldHeartDivider className="mt-4" />
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 22, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 1.0, delay: 0.1, ease: SMOOTH_EASE }}
-                className="mt-8 sm:mt-10 w-full"
-              >
+              <div className="mt-8 sm:mt-10 w-full">
                 <ChurchSanctuaryIllustration />
-              </motion.div>
+              </div>
 
-              <motion.button
+              <button
                 type="button"
                 onClick={() => setMapOpen(true)}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.65, ease: SMOOTH_EASE }}
                 className="mt-8 px-8 py-3 rounded-full bg-[#434B2D] text-[#FAF7F0] border border-[#C1A266]/60 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] hover:bg-[#353C23] transition-colors shadow-md cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99756]"
               >
                 Ver no Mapa
-              </motion.button>
+              </button>
             </motion.div>
           </section>
 
           {/* SECTION 4: Timeline ("Programação") Inside Gold-Framed Arch */}
           <section id="programacao" className="py-10 sm:py-16 px-4 sm:px-8">
             <motion.div
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.95, ease: SMOOTH_EASE }}
+              transition={{ duration: 0.65, ease: SMOOTH_EASE }}
               className="relative max-w-2xl lg:max-w-[740px] mx-auto linen-paper text-[#3C422B] rounded-[150px] sm:rounded-[260px] border border-[#C1A266] shadow-[0_24px_60px_rgba(67,75,45,0.14)] pt-10 sm:pt-14 pb-12 sm:pb-16 px-6 sm:px-14 flex flex-col items-center text-center"
             >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.85, ease: SMOOTH_EASE }}
-                className="w-full pointer-events-none"
-              >
+              <div className="w-full pointer-events-none">
                 <BotanicalGarland variant="top" />
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.8, ease: SMOOTH_EASE }}
-                className="mt-4 flex flex-col items-center"
-              >
+              <div className="mt-4 flex flex-col items-center">
                 <h2 className="font-script text-[2.6rem] sm:text-5xl text-[#434B2D] leading-tight">
                   Programação
                 </h2>
                 <GoldHeartDivider className="mt-2" />
-              </motion.div>
+              </div>
 
               <div className="mt-10 w-full max-w-md space-y-8">
                 {TIMELINE_EVENTS.map((item, idx) => {
                   const Illustration = item.Illustration;
                   return (
-                    <motion.div
-                      key={item.time}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.25 }}
-                      transition={{
-                        duration: 0.75,
-                        delay: idx * 0.08,
-                        ease: SMOOTH_EASE,
-                      }}
-                      className="flex flex-col items-center"
-                    >
-                      <motion.div
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true, amount: 0.25 }}
-                        transition={{
-                          duration: 0.65,
-                          delay: idx * 0.08 + 0.08,
-                          ease: SMOOTH_EASE,
-                        }}
-                      >
+                    <div key={item.time} className="flex flex-col items-center">
+                      <div>
                         <Illustration />
-                      </motion.div>
+                      </div>
                       <p className="mt-3 text-xl sm:text-2xl font-medium tracking-[0.12em] text-[#434B2D] tabular-nums">
                         {item.time}
                       </p>
@@ -479,30 +354,18 @@ export default function App() {
                         {item.description}
                       </p>
                       {idx < TIMELINE_EVENTS.length - 1 && (
-                        <motion.div
-                          initial={{ opacity: 0, scaleX: 0.75 }}
-                          whileInView={{ opacity: 1, scaleX: 1 }}
-                          viewport={{ once: true, amount: 0.3 }}
-                          transition={{ duration: 0.7, delay: 0.1, ease: SMOOTH_EASE }}
-                          className="mt-7"
-                        >
+                        <div className="mt-7">
                           <LeafDivider />
-                        </motion.div>
+                        </div>
                       )}
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.85, ease: SMOOTH_EASE }}
-                className="w-full mt-10 pointer-events-none"
-              >
+              <div className="w-full mt-10 pointer-events-none">
                 <BotanicalGarland variant="bottom" />
-              </motion.div>
+              </div>
             </motion.div>
           </section>
         </main>
@@ -510,10 +373,10 @@ export default function App() {
         {/* SECTION 6: Luminous Floral Closing Banner over the Rose Backdrop */}
         <footer className="relative z-10 py-14 sm:py-20 px-4 sm:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.95, ease: SMOOTH_EASE }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: SMOOTH_EASE }}
             className="max-w-2xl mx-auto linen-paper rounded-3xl border border-[#C1A266] shadow-[0_24px_60px_rgba(67,75,45,0.16)] px-6 sm:px-12 py-12 sm:py-14 text-center"
           >
             <OliveLeafSprig className="mb-4" />
@@ -523,29 +386,17 @@ export default function App() {
               queremos muito ter você por perto!
             </p>
 
-            <motion.p
-              initial={{ opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: SMOOTH_EASE }}
-              className="mt-6 font-script text-5xl sm:text-6xl text-[#434B2D] leading-none"
-            >
+            <p className="mt-6 font-script text-5xl sm:text-6xl text-[#434B2D] leading-none">
               Juntos, para sempre!
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.9, delay: 0.25, ease: SMOOTH_EASE }}
-              className="mt-8 flex flex-col items-center"
-            >
+            <div className="mt-8 flex flex-col items-center">
               <GoldHeartDivider className="mb-5 w-44" />
               <span className="font-script text-[2.4rem] sm:text-[2.85rem] text-[#434B2D] leading-none -rotate-2 inline-block">
                 Francieli &amp; Ryan
               </span>
               <span className="mt-2 block w-36 h-px bg-gradient-to-r from-transparent via-[#C1A266]/75 to-transparent" />
-            </motion.div>
+            </div>
           </motion.div>
         </footer>
 

@@ -51,8 +51,8 @@ const AnimatedWaxSeal: React.FC<{
       type="button"
       onClick={onTrigger}
       aria-label="Toque para abrir o envelope do convite"
-      animate={isPulsing ? { scale: [1, 1.035, 1] } : { scale: 1 }}
-      transition={{ duration: 2.8, repeat: isPulsing ? Infinity : 0, ease: 'easeInOut' }}
+      animate={isPulsing ? { scale: [1, 1.02, 1] } : { scale: 1 }}
+      transition={{ duration: 3.6, repeat: isPulsing ? Infinity : 0, ease: 'easeInOut' }}
       className="relative w-24 h-24 sm:w-28 sm:h-28 cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99756] rounded-full block"
     >
       {/* Delicate expanding champagne-gold halo ring on unseal */}
@@ -270,14 +270,10 @@ export const EnvelopeIntro: React.FC<{
       {isOpen && stage !== 'done' && (
         <motion.div
           key="envelope-intro-overlay"
-          initial={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          animate={
-            stage === 'fading'
-              ? { opacity: 0, scale: 1.03, filter: 'blur(5px)' }
-              : { opacity: 1, scale: 1, filter: 'blur(0px)' }
-          }
+          initial={{ opacity: 1 }}
+          animate={stage === 'fading' ? { opacity: 0 } : { opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
           className={`fixed inset-0 z-50 flex items-center justify-center linen-paper overflow-hidden select-none ${
             stage === 'fading' ? 'pointer-events-none' : ''
           }`}
