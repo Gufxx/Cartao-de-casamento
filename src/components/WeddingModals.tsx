@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, ExternalLink, MapPin, X } from 'lucide-react';
-import { LeafDivider } from './BotanicalIllustrations';
+import { Calendar, Clock, ExternalLink, MapPin, X } from 'lucide-react';
+import { GoldHeartDivider } from './BotanicalIllustrations';
 
 export interface RsvpSubmission {
   fullName: string;
@@ -41,37 +41,37 @@ const ModalShell: React.FC<ModalShellProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2415]/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E341F]/55 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto linen-paper text-[#2D3421] rounded-3xl border border-[#C9C2AE] shadow-2xl p-6 sm:p-8"
+        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto linen-paper text-[#3C422B] rounded-3xl border border-[#C1A266] shadow-2xl p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar janela"
-          className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full text-[#4A5438] hover:bg-[#4A5438]/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A5438] cursor-pointer"
+          className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full text-[#434B2D] hover:bg-[#434B2D]/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#434B2D] cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="text-center pr-6">
-          <h3 id="modal-title" className="font-script text-4xl text-[#3B442C] leading-tight">
+          <h3 id="modal-title" className="font-script text-4xl text-[#434B2D] leading-tight">
             {title}
           </h3>
           {subtitle && (
-            <p className="mt-1.5 text-sm text-[#5E664F] font-editorial">
+            <p className="mt-1.5 text-sm text-[#656C50] font-editorial">
               {subtitle}
             </p>
           )}
         </div>
 
-        <LeafDivider className="my-4" />
+        <GoldHeartDivider className="my-4" />
 
         {children}
       </div>
@@ -135,7 +135,7 @@ export const RsvpModal: React.FC<{
       open={open}
       onClose={onClose}
       title="Confirmação de Presença"
-      subtitle="Por favor, responda até 1º de setembro de 2026"
+      subtitle="Por favor, responda até 10 de janeiro de 2027"
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-left font-editorial">
         {error && (
@@ -145,7 +145,7 @@ export const RsvpModal: React.FC<{
         )}
 
         <div>
-          <label htmlFor="rsvp-name" className="block text-sm font-semibold text-[#3B442C] mb-1">
+          <label htmlFor="rsvp-name" className="block text-sm font-semibold text-[#3C422B] mb-1">
             Nome completo
           </label>
           <input
@@ -154,12 +154,12 @@ export const RsvpModal: React.FC<{
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Ex.: Beatriz Almeida"
-            className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#CFC8B6] text-[#2D3421] placeholder:text-[#8B917D] focus:outline-none focus:ring-2 focus:ring-[#4A5438]"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F0] border border-[#D4C5A3] text-[#3C422B] placeholder:text-[#8E937C] focus:outline-none focus:ring-2 focus:ring-[#B99756]"
           />
         </div>
 
         <div>
-          <label htmlFor="rsvp-phone" className="block text-sm font-semibold text-[#3B442C] mb-1">
+          <label htmlFor="rsvp-phone" className="block text-sm font-semibold text-[#3C422B] mb-1">
             WhatsApp ou telefone
           </label>
           <input
@@ -168,12 +168,12 @@ export const RsvpModal: React.FC<{
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="(54) 99999-9999"
-            className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#CFC8B6] text-[#2D3421] placeholder:text-[#8B917D] focus:outline-none focus:ring-2 focus:ring-[#4A5438]"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F0] border border-[#D4C5A3] text-[#3C422B] placeholder:text-[#8E937C] focus:outline-none focus:ring-2 focus:ring-[#B99756]"
           />
         </div>
 
         <div>
-          <span className="block text-sm font-semibold text-[#3B442C] mb-1.5">
+          <span className="block text-sm font-semibold text-[#3C422B] mb-1.5">
             Você poderá celebrar conosco?
           </span>
           <div className="grid grid-cols-2 gap-2.5">
@@ -182,8 +182,8 @@ export const RsvpModal: React.FC<{
               onClick={() => setAttending('yes')}
               className={`py-2.5 px-3 rounded-xl border text-sm font-medium transition-colors cursor-pointer ${
                 attending === 'yes'
-                  ? 'bg-[#4A5438] text-[#FAF8F3] border-[#4A5438]'
-                  : 'bg-[#FAF8F3] text-[#3B442C] border-[#CFC8B6] hover:bg-[#E7E2D4]'
+                  ? 'bg-[#434B2D] text-[#FAF7F0] border-[#434B2D]'
+                  : 'bg-[#FAF7F0] text-[#3C422B] border-[#D4C5A3] hover:bg-[#ECE4D2]'
               }`}
             >
               Sim, estarei lá
@@ -193,8 +193,8 @@ export const RsvpModal: React.FC<{
               onClick={() => setAttending('no')}
               className={`py-2.5 px-3 rounded-xl border text-sm font-medium transition-colors cursor-pointer ${
                 attending === 'no'
-                  ? 'bg-[#4A5438] text-[#FAF8F3] border-[#4A5438]'
-                  : 'bg-[#FAF8F3] text-[#3B442C] border-[#CFC8B6] hover:bg-[#E7E2D4]'
+                  ? 'bg-[#434B2D] text-[#FAF7F0] border-[#434B2D]'
+                  : 'bg-[#FAF7F0] text-[#3C422B] border-[#D4C5A3] hover:bg-[#ECE4D2]'
               }`}
             >
               Não poderei ir
@@ -206,14 +206,14 @@ export const RsvpModal: React.FC<{
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="rsvp-count" className="block text-sm font-semibold text-[#3B442C] mb-1">
+                <label htmlFor="rsvp-count" className="block text-sm font-semibold text-[#3C422B] mb-1">
                   Total de pessoas (incluindo você)
                 </label>
                 <select
                   id="rsvp-count"
                   value={guestCount}
                   onChange={(e) => setGuestCount(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#CFC8B6] text-[#2D3421] focus:outline-none focus:ring-2 focus:ring-[#4A5438] tabular-nums"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F0] border border-[#D4C5A3] text-[#3C422B] focus:outline-none focus:ring-2 focus:ring-[#B99756] tabular-nums"
                 >
                   <option value={1}>1 pessoa</option>
                   <option value={2}>2 pessoas</option>
@@ -223,14 +223,14 @@ export const RsvpModal: React.FC<{
               </div>
 
               <div>
-                <label htmlFor="rsvp-diet" className="block text-sm font-semibold text-[#3B442C] mb-1">
+                <label htmlFor="rsvp-diet" className="block text-sm font-semibold text-[#3C422B] mb-1">
                   Restrição alimentar
                 </label>
                 <select
                   id="rsvp-diet"
                   value={dietaryNotes}
                   onChange={(e) => setDietaryNotes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#CFC8B6] text-[#2D3421] focus:outline-none focus:ring-2 focus:ring-[#4A5438]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F0] border border-[#D4C5A3] text-[#3C422B] focus:outline-none focus:ring-2 focus:ring-[#B99756]"
                 >
                   <option value="Nenhuma restrição">Nenhuma restrição</option>
                   <option value="Vegetariano">Vegetariano</option>
@@ -242,7 +242,7 @@ export const RsvpModal: React.FC<{
 
             {guestCount > 1 && (
               <div>
-                <label htmlFor="rsvp-companions" className="block text-sm font-semibold text-[#3B442C] mb-1">
+                <label htmlFor="rsvp-companions" className="block text-sm font-semibold text-[#3C422B] mb-1">
                   Nome(s) do(s) acompanhante(s)
                 </label>
                 <input
@@ -251,7 +251,7 @@ export const RsvpModal: React.FC<{
                   value={companionNames}
                   onChange={(e) => setCompanionNames(e.target.value)}
                   placeholder="Ex.: Rafael Souza"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#CFC8B6] text-[#2D3421] placeholder:text-[#8B917D] focus:outline-none focus:ring-2 focus:ring-[#4A5438]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F0] border border-[#D4C5A3] text-[#3C422B] placeholder:text-[#8E937C] focus:outline-none focus:ring-2 focus:ring-[#B99756]"
                 />
               </div>
             )}
@@ -259,16 +259,16 @@ export const RsvpModal: React.FC<{
         )}
 
         <div>
-          <label htmlFor="rsvp-msg" className="block text-sm font-semibold text-[#3B442C] mb-1">
-            Recado aos noivos ou sugestão de música (opcional)
+          <label htmlFor="rsvp-msg" className="block text-sm font-semibold text-[#3C422B] mb-1">
+            Recado aos noivos (opcional)
           </label>
           <textarea
             id="rsvp-msg"
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Deixe um carinho para Ryan & Fran..."
-            className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F3] border border-[#CFC8B6] text-[#2D3421] placeholder:text-[#8B917D] focus:outline-none focus:ring-2 focus:ring-[#4A5438]"
+            placeholder="Deixe uma mensagem especial para Francieli & Ryan..."
+            className="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F0] border border-[#D4C5A3] text-[#3C422B] placeholder:text-[#8E937C] focus:outline-none focus:ring-2 focus:ring-[#B99756]"
           />
         </div>
 
@@ -276,13 +276,13 @@ export const RsvpModal: React.FC<{
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-full border border-[#B9B29E] text-sm font-medium text-[#4A5438] hover:bg-[#E7E2D4] transition-colors cursor-pointer whitespace-nowrap"
+            className="px-5 py-2.5 rounded-full border border-[#C1A266] text-sm font-medium text-[#434B2D] hover:bg-[#ECE4D2] transition-colors cursor-pointer whitespace-nowrap"
           >
             Cancelar
           </button>
           <button
             type="submit"
-            className="px-7 py-2.5 rounded-full bg-[#4A5438] text-[#FAF8F3] text-sm font-medium tracking-wide hover:bg-[#3B442C] transition-colors cursor-pointer whitespace-nowrap"
+            className="px-7 py-2.5 rounded-full bg-[#434B2D] text-[#FAF7F0] text-sm font-medium tracking-wide hover:bg-[#353C23] transition-colors cursor-pointer whitespace-nowrap"
           >
             Salvar Confirmação
           </button>
@@ -293,60 +293,68 @@ export const RsvpModal: React.FC<{
 };
 
 export const MapModal: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
-  const [copied, setCopied] = useState(false);
-  const fullAddress = 'Estrada das Hortênsias, 480 — Passo Fundo - RS';
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(fullAddress);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const venueAddress = 'R. Armando de Felipo, 264 - José Alexandre Zachia, Passo Fundo - RS, 99042-170';
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueAddress)}`;
 
   return (
     <ModalShell
       open={open}
       onClose={onClose}
       title="Local da Cerimônia"
-      subtitle="Palacete Jardim das Acácias"
+      subtitle="Igreja Gideões da Fé"
     >
       <div className="space-y-4 text-center font-editorial">
-        <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#D4CEBD]">
-          <div className="flex items-center justify-center gap-2 text-[#4A5438] font-semibold">
-            <MapPin className="w-4 h-4 shrink-0" />
-            <span>Endereço Completo</span>
+        {/* Highlighted Ceremony Date, Time & Arrival Card */}
+        <div className="p-5 rounded-2xl bg-gradient-to-b from-[#FAF7F0] to-[#F4ECDC] border border-[#C1A266]/80 shadow-xs">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-[#A8884B] font-semibold">
+            Informações da Cerimônia
+          </p>
+
+          <div className="mt-3.5 grid grid-cols-2 divide-x divide-[#C1A266]/35">
+            <div className="px-2 flex flex-col items-center">
+              <Calendar className="w-4 h-4 text-[#A8884B] mb-1" />
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#656C50]">Sábado</span>
+              <span className="mt-0.5 text-base sm:text-lg font-semibold text-[#434B2D] tabular-nums">
+                06 | 02 | 2027
+              </span>
+            </div>
+
+            <div className="px-2 flex flex-col items-center">
+              <Clock className="w-4 h-4 text-[#A8884B] mb-1" />
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#656C50]">Horário</span>
+              <span className="mt-0.5 text-base sm:text-lg font-semibold text-[#434B2D] tabular-nums">
+                18:30h
+              </span>
+            </div>
           </div>
-          <p className="mt-1.5 text-base text-[#2D3421]">{fullAddress}</p>
-          <p className="mt-1 text-xs text-[#5E664F] tabular-nums">
-            Coordenadas: 28°15&apos;46&quot;S · 52°24&apos;24&quot;W · Estacionamento com valet no local
+
+          <p className="mt-4 pt-3.5 border-t border-[#C1A266]/30 text-sm text-[#434B2D] leading-relaxed max-w-sm mx-auto">
+            A cerimônia terá início pontualmente às <strong className="tabular-nums">18:30h</strong>.
+            Recomendamos chegar a partir das <strong className="tabular-nums">18:00h</strong> para
+            recepção e acomodação com tranquilidade.
           </p>
         </div>
 
-        <div className="text-sm text-[#4E5640] leading-relaxed">
-          <p>
-            A cerimônia acontecerá nos jardins externos a partir das <strong className="tabular-nums">16:30</strong>.
-            Recomendamos chegar a partir das <strong className="tabular-nums">15:30</strong> para desfrutar das boas-vindas.
+        {/* Balanced Address Card */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF7F0] border border-[#D4C5A3]">
+          <div className="flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-[0.24em] text-[#A8884B] font-semibold">
+            <MapPin className="w-3.5 h-3.5 shrink-0" />
+            <span>Localização</span>
+          </div>
+          <p className="mt-2 text-base sm:text-lg font-semibold text-[#3C422B] leading-snug">
+            R. Armando de Felipo, 264
+          </p>
+          <p className="mt-0.5 text-sm text-[#5E664F] leading-snug">
+            José Alexandre Zachia · Passo Fundo - RS, 99042-170
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#4A5438]/40 text-sm font-medium text-[#3B442C] hover:bg-[#4A5438]/10 transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-            {copied ? 'Endereço copiado' : 'Copiar endereço'}
-          </button>
-
+        <div className="pt-2 flex justify-center">
           <a
-            href="https://maps.google.com/?q=Passo+Fundo+RS"
+            href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#4A5438] text-[#FAF8F3] text-sm font-medium hover:bg-[#3B442C] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#434B2D] text-[#FAF7F0] border border-[#C1A266]/60 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] hover:bg-[#353C23] transition-colors shadow-sm whitespace-nowrap"
           >
             <span>Abrir no Google Maps</span>
             <ExternalLink className="w-3.5 h-3.5" />
